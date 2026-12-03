@@ -85,6 +85,8 @@ let _hybridAuth: ReturnType<typeof createSupabaseClient>['auth'] | undefined;
 
 type SupabaseAuth = ReturnType<typeof createSupabaseClient>['auth'];
 
+const SESSION_CHECK_TIMEOUT_MS = 2500;
+
 // The hosted Supabase project has its email provider disabled, so email/password
 // accounts are served by the app's own /api/auth/local endpoint and layered on top
 // of the Supabase auth API that the rest of the app already consumes.
@@ -93,10 +95,25 @@ function createHybridAuth(realAuth: SupabaseAuth): SupabaseAuth {
     async getSession() {
       const local = readLocalSession();
       if (local) return { data: { session: local }, error: null };
-      return realAuth.getSession();
+      // A stale stored token triggers a network refresh; never let it hold the UI behind the loading gate.
+      const fallback = { data: { session: null }, error: null };
+      try {
+        return await Promise.race([
+          realAuth.getSession(),
+          new Promise<typeof fallback>((resolve) => setTimeout(() => resolve(fallback), SESSION_CHECK_TIMEOUT_MS)),
+        ]);
+      } catch {
+        return fallback;
+      }
     },
     onAuthStateChange(callback: Parameters<SupabaseAuth['onAuthStateChange']>[0]) {
-      const real = realAuth.onAuthStateChange(callback);
+      // Supabase emits INITIAL_SESSION with a null session on every page load; an active
+      // local password session must win, or users are signed out on each refresh.
+      const real = realAuth.onAuthStateChange((event, session) => {
+        const local = readLocalSession();
+        if (local && !session) return callback(event, local);
+        return callback(event, session);
+      });
       const unsubscribeLocal = onLocalAuthStateChange((event, session) => {
         void callback(event, session);
       });

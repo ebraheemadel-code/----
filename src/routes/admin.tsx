@@ -106,15 +106,20 @@ function AdminRoutePage() {
 
   useEffect(() => {
     let active = true;
-    void supabase.auth.getSession().then(({ data }) => {
-      if (!active) return;
-      const loggedIn = Boolean(data.session);
-      setHasSession(loggedIn);
-      setAuthChecked(true);
-      if (loggedIn) {
-        void loadAdminPage();
-      }
-    });
+    void supabase.auth
+      .getSession()
+      .then(({ data }) => {
+        if (!active) return;
+        const loggedIn = Boolean(data.session);
+        setHasSession(loggedIn);
+        setAuthChecked(true);
+        if (loggedIn) {
+          void loadAdminPage();
+        }
+      })
+      .catch(() => {
+        if (active) setAuthChecked(true);
+      });
 
     const {
       data: { subscription },

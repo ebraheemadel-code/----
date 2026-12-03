@@ -24,7 +24,7 @@ function extractIdentity(userId: string, claims: Record<string, unknown>) {
 
 export const getAuthenticatedWorkspace = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) =>
+  .validator((input: unknown) =>
     z
       .object({ companyId: z.string().min(1).optional() })
       .optional()
@@ -41,7 +41,7 @@ export const getAuthenticatedWorkspace = createServerFn({ method: "GET" })
 
 export const updateCompanyHandbook = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) =>
+  .validator((input: unknown) =>
     z
       .object({
         companyId: z.string().min(1),
@@ -66,7 +66,7 @@ export const updateCompanyHandbook = createServerFn({ method: "POST" })
 
 export const updateCompanyHiringPolicy = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) =>
+  .validator((input: unknown) =>
     z
       .object({
         companyId: z.string().min(1),
@@ -91,7 +91,7 @@ export const updateCompanyHiringPolicy = createServerFn({ method: "POST" })
 
 export const revertPolicyVersion = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) =>
+  .validator((input: unknown) =>
     z
       .object({
         companyId: z.string().min(1),
@@ -114,7 +114,7 @@ export const revertPolicyVersion = createServerFn({ method: "POST" })
 
 export const saveCompanyProfileAction = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) =>
+  .validator((input: unknown) =>
     z
       .object({
         companyId: z.string().min(1),
@@ -137,7 +137,7 @@ export const saveCompanyProfileAction = createServerFn({ method: "POST" })
 
 export const upsertCompanyJobTemplateAction = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) =>
+  .validator((input: unknown) =>
     z
       .object({
         companyId: z.string().min(1),
@@ -167,7 +167,7 @@ export const upsertCompanyJobTemplateAction = createServerFn({ method: "POST" })
 
 export const deleteCompanyJobTemplateAction = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) =>
+  .validator((input: unknown) =>
     z
       .object({
         companyId: z.string().min(1),
@@ -191,7 +191,7 @@ export const deleteCompanyJobTemplateAction = createServerFn({ method: "POST" })
 
 export const createCompanyWorkspaceAction = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) =>
+  .validator((input: unknown) =>
     z
       .object({
         companyName: z.string().trim().min(2).max(120),
@@ -222,7 +222,7 @@ export const createCompanyWorkspaceAction = createServerFn({ method: "POST" })
 
 export const assignCompanyMemberRoleAction = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) =>
+  .validator((input: unknown) =>
     z
       .object({
         companyId: z.string().min(1),
@@ -247,7 +247,7 @@ export const assignCompanyMemberRoleAction = createServerFn({ method: "POST" })
 
 export const markNotificationReadAction = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) =>
+  .validator((input: unknown) =>
     z
       .object({
         companyId: z.string().min(1),
@@ -271,7 +271,7 @@ export const markNotificationReadAction = createServerFn({ method: "POST" })
 
 export const deleteCompanyApplicationAction = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) =>
+  .validator((input: unknown) =>
     z
       .object({
         companyId: z.string().min(1),
@@ -295,7 +295,7 @@ export const deleteCompanyApplicationAction = createServerFn({ method: "POST" })
 
 export const logCompanyAuditAction = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) =>
+  .validator((input: unknown) =>
     z
       .object({
         companyId: z.string().min(1),
@@ -343,7 +343,7 @@ export const getAdminUsersAndStatus = createServerFn({ method: "GET" })
 
 export const setAdminUserRoleAction = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) =>
+  .validator((input: unknown) =>
     z
       .object({
         targetUserId: z.string().min(1),

@@ -17,7 +17,7 @@ export const saveCandidateInputSchema = z.object({
 
 export const saveCandidateAnalysis = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) => saveCandidateInputSchema.parse(input))
+  .validator((input: unknown) => saveCandidateInputSchema.parse(input))
   .handler(async ({ data, context }) => {
     const { data: candidate, error: candidateError } = await context.supabase
       .from("candidates")

@@ -475,15 +475,22 @@ function Index() {
     }
 
     let active = true;
-    void supabase.auth.getSession().then(({ data }) => {
-      if (!active) return;
-      const loggedIn = Boolean(data.session);
-      setHasAuthSession(loggedIn);
-      setAuthChecked(true);
-      if (loggedIn && data.session) {
-        void upsertUserProfileFromUser(data.session.user).then(() => refreshWorkspace());
-      }
-    });
+    void supabase.auth
+      .getSession()
+      .then(({ data }) => {
+        if (!active) return;
+        const loggedIn = Boolean(data.session);
+        setHasAuthSession(loggedIn);
+        setAuthChecked(true);
+        if (loggedIn && data.session) {
+          void upsertUserProfileFromUser(data.session.user)
+            .catch(() => undefined)
+            .then(() => refreshWorkspace());
+        }
+      })
+      .catch(() => {
+        if (active) setAuthChecked(true);
+      });
 
     const {
       data: { subscription },

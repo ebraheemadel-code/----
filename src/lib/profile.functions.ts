@@ -46,7 +46,7 @@ export const updateProfileInputSchema = z.object({
 
 export const updateProfile = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) => updateProfileInputSchema.parse(input))
+  .validator((input: unknown) => updateProfileInputSchema.parse(input))
   .handler(async ({ data, context }): Promise<UserProfile> => {
     const { data: profile, error } = await context.supabase
       .from("profiles")

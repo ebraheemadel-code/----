@@ -858,7 +858,7 @@ async function evaluateSingleCandidate(data: z.infer<typeof inputSchema>): Promi
 
 export const analyzeCv = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) => d)
+  .validator((d: unknown) => d)
   .handler(
     async ({
       data,
@@ -906,7 +906,7 @@ export const analyzeCv = createServerFn({ method: "POST" })
 
 export const analyzeCvBatch = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) => d)
+  .validator((d: unknown) => d)
   .handler(
     async ({
       data,
@@ -1132,7 +1132,7 @@ function evaluateAnswerLocally(
 
 export const evaluateCandidateAnswer = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) => d)
+  .validator((d: unknown) => d)
   .handler(
     async ({
       data,

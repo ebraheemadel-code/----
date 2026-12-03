@@ -34,7 +34,7 @@ export type ExtractionResult =
 
 export const extractCvText = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((data: unknown) => inputSchema.parse(data))
+  .validator((data: unknown) => inputSchema.parse(data))
   .handler(async ({ data }): Promise<ExtractionResult> => {
     try {
       const extension = getCvFileExtension(data.fileName);
@@ -92,7 +92,7 @@ export const extractCvText = createServerFn({ method: "POST" })
 
 export const ocrPdfPageImages = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((data: unknown) => ocrImagesSchema.parse(data))
+  .validator((data: unknown) => ocrImagesSchema.parse(data))
   .handler(
     async ({
       data,
