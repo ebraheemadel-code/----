@@ -278,7 +278,7 @@ export async function verifyBearerRequestUser(request: Request): Promise<Authent
     throw new Error("Unauthorized");
   }
 
-  const localClaims = verifyLocalAccessToken(token);
+  const localClaims = await verifyLocalAccessToken(token);
   if (localClaims) {
     return {
       userId: localClaims.sub,

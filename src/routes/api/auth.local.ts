@@ -36,8 +36,8 @@ export const Route = createFileRoute("/api/auth/local")({
 
           const result =
             body.action === "signup"
-              ? auth.registerLocalUser(body)
-              : auth.authenticateLocalUser(body);
+              ? await auth.registerLocalUser(body)
+              : await auth.authenticateLocalUser(body);
           return Response.json(result, { headers: responseHeaders });
         } catch (err) {
           if (err instanceof auth.LocalAuthError) {

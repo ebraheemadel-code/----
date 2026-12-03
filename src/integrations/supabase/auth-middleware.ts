@@ -74,7 +74,7 @@ export const requireSupabaseAuth = createMiddleware({ type: 'function' }).server
     }
 
     const { verifyLocalAccessToken } = await import('@/lib/local-auth.server');
-    const localClaims = verifyLocalAccessToken(token);
+    const localClaims = await verifyLocalAccessToken(token);
     if (localClaims) {
       const { createMockServerSupabaseClient } = await import('./mock');
       return next({
