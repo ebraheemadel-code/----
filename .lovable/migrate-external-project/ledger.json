@@ -1,0 +1,12 @@
+[
+ {"capability":"code","source":"Nokhbah-main.zip","outcome":"migrate","status":"verified","next_action":"none"},
+ {"capability":"schema","source":"drizzle migrations + supabase-security-schema.sql","outcome":"migrate","status":"verified","next_action":"none"},
+ {"capability":"records","source":"previous backend","outcome":"migrate","status":"pending","next_action":"user supplies CSV/JSON exports of tables"},
+ {"capability":"auth identities","source":"previous backend users","outcome":"migrate","status":"pending","next_action":"user supplies users export (emails, original IDs)"},
+ {"capability":"auth (email + Google)","source":"supabase auth","outcome":"migrate","status":"implemented","next_action":"live sign-in not exercised"},
+ {"capability":"authorization (roles/RLS)","source":"schema","outcome":"migrate","status":"implemented","next_action":"none"},
+ {"capability":"resume file bytes","source":"resumes bucket","outcome":"migrate","status":"pending","next_action":"bucket created; old files need re-upload"},
+ {"capability":"AI analysis/chat","source":"Lovable AI Gateway","outcome":"preserve","status":"implemented","next_action":"none (no key needed)"},
+ {"capability":"workspace store","source":"in-memory server store (security-store.server.ts)","outcome":"preserve as-is","status":"implemented","next_action":"source kept companies/policies/applications in server memory; offer moving to database"},
+ {"capability":"public endpoints","source":"/api/public/apply, /api/public/captcha","outcome":"preserve","status":"implemented","next_action":"none"}
+]

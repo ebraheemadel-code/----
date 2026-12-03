@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796311572960,
+      "tag": "0000_create_profiles_and_candidate_records",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796311672887,
+      "tag": "0001_security_rbac_companies_resumes",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796311811403,
+      "tag": "0002_portal_role_lookup",
+      "breakpoints": true
+    }
+  ]
+}
