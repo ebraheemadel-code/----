@@ -15,4 +15,9 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  vite: {
+    server: {
+      allowedHosts: ["sb-2kgigpw8mjb8.vercel.run", ".vercel.run"],
+    },
+  },
 });
